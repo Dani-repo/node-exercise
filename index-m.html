@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing Node.js via Front-end App</title>
+</head>
+
+<body>
+    <form action="" onsubmit="ftnLogin();">
+        <label for="username">Username:</label>
+        <input type="text" id="username">
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password">
+        <br>
+        <button type="submit">Login</button>
+    </form>
+
+    <!-- Process the login process -->
+    <script>
+        async function ftnLogin() {
+
+            event.preventDefault();                                     // prevent page refresh
+            const login_api = "http://127.0.0.1:8888/login";            // setup api endpoint
+
+            const formData = {                                          // create obj. to be sent
+                "username": document.getElementById("username").value,
+                "password": document.getElementById("password").value
+            };
+
+            const response = await fetch(login_api, {                   // call the api
+                "method": "POST",                                         // method = POST
+                "headers": { "Content-Type": "application/json" },          // set header on the content to send
+                "body": JSON.stringify(formData),                         // send the form data
+            });
+        }
+    </script>
+</body>
+
+</html>

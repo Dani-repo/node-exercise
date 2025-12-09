@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing Node.js via Front-end App</title>
+</head>
+
+<body>
+    <form action="" onsubmit="ftnLogin();">
+        <label for="username">Username</label>
+        <input type="text" id="username">
+
+
+        <label for="password">Password</label>
+        <input type="password" id="password">
+
+
+        <button type="submit">Login</button>
+    </form>
+
+    <script>
+        //example on how to handle different status code (at front-end)
+        async function ftnLogin() {
+
+            event.preventDefault();/* prevent page from refreshing */
+
+            try {
+                const login_api = "http://127.0.0.1:8888/login"  /* set up the API endpoint */
+
+                const formData = {                      /*  Create object  */
+                    "username": document.getElementById("username").value,
+                    "password": document.getElementById("password").value
+                };
+
+                const response = await fetch(login_api, {       /* call the API endpoint */
+                    "method": "POST",
+                    "headers": { "Content-Type": "application/json" },                             /* method = POST */
+                    "body": JSON.stringify(formData),             /* send the form data in JSON/stringified format */
+                });
+
+                if (!response.ok) {
+                    if (response.status === 403)
+                        throw new Error("Permission denied.");
+                    else if (response.status === 500)
+                        throw new Error("Internal Server error.");
+                    else
+                        throw new Error("An unexpected error occur.");
+                }
+                const result = await response.json();
+                alert(result.msg);
+
+            } catch (error) {
+                alert(error.message);
+
+            }
+
+
+
+        }
+    </script>
+</body>
+
+</html>

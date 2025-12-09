@@ -1,0 +1,28 @@
+{
+  "name": "node-js-exercise",
+  "version": "1.0.0",
+  "description": "exercise using NodeJS with Express and Axios dependencies",
+  "keywords": [
+    "express",
+    "axios"
+  ],
+  "homepage": "https://github.com/Dani-repo/node-exercise#readme",
+  "bugs": {
+    "url": "https://github.com/Dani-repo/node-exercise/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dani-repo/node-exercise.git"
+  },
+  "license": "ISC",
+  "author": "dani",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1"
+  }
+}
